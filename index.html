@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p>轻松生成有趣的识字小报，让学习变得更有趣！</p>
+        </header>
+
+        <main>
+            <!-- API密钥设置 -->
+            <section class="api-setup" id="apiSetup">
+                <h2>🔑 API 设置</h2>
+                <div class="input-group">
+                    <label for="apiKey">Kie AI API 密钥：</label>
+                    <input type="password" id="apiKey" placeholder="请输入您的API密钥">
+                    <button onclick="saveApiKey()">保存密钥</button>
+                </div>
+                <div class="api-status" id="apiStatus">
+                    <span class="status-indicator">⚠️</span>
+                    <span>请先设置API密钥</span>
+                </div>
+                <p class="help-text">
+                    获取API密钥：访问 <a href="https://kie.ai/api-key" target="_blank">Kie AI API Key管理页面</a>
+                </p>
+            </section>
+
+            <!-- 小报生成表单 -->
+            <section class="generator-form" id="generatorForm" style="display: none;">
+                <h2>📝 创建小报</h2>
+
+                <div class="form-group">
+                    <label for="topic">主题/场景：</label>
+                    <select id="topic" required>
+                        <option value="">请选择主题</option>
+                        <option value="超市">🛒 超市</option>
+                        <option value="医院">🏥 医院</option>
+                        <option value="公园">🌳 公园</option>
+                        <option value="学校">🏫 学校</option>
+                        <option value="动物园">🦁 动物园</option>
+                        <option value="餐厅">🍽️ 餐厅</option>
+                        <option value="图书馆">📚 图书馆</option>
+                        <option value="消防局">🚒 消防局</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">小报标题：</label>
+                    <input type="text" id="title" placeholder="例如：走进超市、快乐医院" required>
+                </div>
+
+                <button type="button" class="generate-btn" onclick="generatePrompt()">
+                    ✨ 生成提示词
+                </button>
+
+                <!-- 提示词预览 -->
+                <div class="prompt-preview" id="promptPreview" style="display: none;">
+                    <h3>📋 提示词预览</h3>
+                    <div class="prompt-content" id="promptContent"></div>
+                    <button type="button" class="generate-image-btn" onclick="generateImage()">
+                        🎨 生成图片
+                    </button>
+                </div>
+
+                <!-- 生成进度 -->
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>正在生成图片，请稍候...</p>
+                </div>
+
+                <!-- 结果展示 -->
+                <div class="result" id="result" style="display: none;">
+                    <h3>🎉 生成成功！</h3>
+                    <img id="generatedImage" src="" alt="生成的小报">
+                    <div class="result-actions">
+                        <button onclick="downloadImage()">💾 下载图片</button>
+                        <button onclick="resetForm()">🔄 重新生成</button>
+                    </div>
+                </div>
+
+                <!-- 错误提示 -->
+                <div class="error" id="error" style="display: none;">
+                    <h3>❌ 出错了</h3>
+                    <p id="errorMessage"></p>
+                    <button onclick="hideError()">关闭</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 儿童识字小报生成器 | 让学习更有趣</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
